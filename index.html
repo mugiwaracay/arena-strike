@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arena Strike – FPS vs Bot</title>
+  <meta name="description" content="Game FPS 3D sederhana di browser. Lawan gelombang bot di arena, tanpa instalasi.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff8a1f' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ff8a1f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="dmg"></div>
+    <div id="dmgdir"></div>
+
+    <div id="crosshair">
+      <i class="h l"></i><i class="h r"></i><i class="v t"></i><i class="v b"></i>
+      <b id="hitmarker"></b>
+    </div>
+
+    <canvas id="radar" width="150" height="150"></canvas>
+
+    <div id="topinfo" class="panel">
+      <div><span class="lbl">Gelombang</span> <strong id="waveNum">1</strong></div>
+      <div><span class="lbl">Bot tersisa</span> <strong id="botsLeft">0</strong></div>
+    </div>
+
+    <div id="scorebox" class="panel">
+      <div><span class="lbl">Skor</span> <strong id="score">0</strong></div>
+      <div><span class="lbl">Eliminasi</span> <strong id="kills">0</strong></div>
+    </div>
+
+    <div id="healthbox" class="panel">
+      <span class="lbl">Nyawa</span>
+      <div class="bar"><div id="hpFill"></div></div>
+      <strong id="hpText">100</strong>
+    </div>
+
+    <div id="ammobox" class="panel">
+      <span id="ammo">30</span><span class="sep">/</span><span id="reserve">120</span>
+      <div id="reloadMsg" class="hidden">Mengisi peluru…</div>
+    </div>
+
+    <div id="banner" class="hidden"></div>
+  </div>
+
+  <!-- Menu awal -->
+  <div id="menu" class="overlay">
+    <div class="card">
+      <h1>Arena<br>Strike</h1>
+      <p class="tagline">Bertahan melawan gelombang bot di arena beton. Setiap gelombang makin banyak dan makin akurat.</p>
+
+      <div class="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> bergerak</div>
+        <div><kbd>Mouse</kbd> membidik</div>
+        <div><kbd>Klik kiri</kbd> menembak</div>
+        <div><kbd>R</kbd> isi peluru</div>
+        <div><kbd>Spasi</kbd> lompat</div>
+        <div><kbd>Shift</kbd> lari</div>
+        <div><kbd>Esc</kbd> jeda</div>
+      </div>
+
+      <div class="settings">
+        <label>Kesulitan
+          <select id="difficulty">
+            <option value="easy">Mudah</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Sulit</option>
+          </select>
+        </label>
+        <label>Sensitivitas mouse
+          <input id="sens" type="range" min="1" max="10" step="0.5" value="5">
+        </label>
+      </div>
+
+      <button id="btnStart" class="primary">Mulai bermain</button>
+      <p class="hint">Tembakan ke kepala memberi damage lebih besar. Gelombang yang selesai memulihkan nyawa dan menambah peluru.</p>
+      <p class="best">Skor terbaik: <strong id="bestScore">0</strong></p>
+      <p id="noPointer" class="warn hidden">Browser tidak mengizinkan penguncian kursor. Buka halaman ini langsung (bukan di dalam frame) lalu klik lagi.</p>
+    </div>
+  </div>
+
+  <!-- Jeda -->
+  <div id="pause" class="overlay hidden">
+    <div class="card small">
+      <h2>Game dijeda</h2>
+      <button id="btnResume" class="primary">Lanjutkan</button>
+      <button id="btnQuit" class="ghost">Ke menu utama</button>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div id="gameover" class="overlay hidden">
+    <div class="card small">
+      <h2>Kamu kalah</h2>
+      <div class="result">
+        <div><span class="lbl">Gelombang dicapai</span><strong id="goWave">0</strong></div>
+        <div><span class="lbl">Eliminasi</span><strong id="goKills">0</strong></div>
+        <div><span class="lbl">Skor akhir</span><strong id="goScore">0</strong></div>
+      </div>
+      <p id="goBest" class="best"></p>
+      <button id="btnRetry" class="primary">Main lagi</button>
+      <button id="btnMenu" class="ghost">Ke menu utama</button>
+    </div>
+  </div>
+
+  <!-- Perangkat sentuh -->
+  <div id="touchNotice" class="overlay hidden">
+    <div class="card small">
+      <h2>Butuh keyboard dan mouse</h2>
+      <p>Arena Strike dimainkan dengan keyboard dan mouse. Buka di laptop atau PC untuk bermain.</p>
+    </div>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
